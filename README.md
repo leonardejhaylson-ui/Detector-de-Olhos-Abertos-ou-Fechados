@@ -5,7 +5,7 @@ Projeto em Python para detectar, em tempo real via webcam, se os olhos estão **
 ## Funcionalidades
 
 - Captura de vídeo em tempo real com OpenCV.
-- Detecção de rosto com MediaPipe Face Mesh.
+- Detecção de rosto com MediaPipe Tasks Vision Face Landmarker.
 - Localização dos olhos esquerdo e direito por landmarks faciais.
 - Cálculo do **Eye Aspect Ratio (EAR)** para classificação dos olhos.
 - Overlay com status, FPS, tempo de execução, EAR e total de piscadas.
@@ -59,10 +59,12 @@ python -m app.main
 Opções úteis:
 
 ```bash
-python -m app.main --camera 0 --ear-threshold 0.23 --drowsiness-seconds 3 --width 1280 --height 720
+python -m app.main --camera 0 --ear-threshold 0.23 --drowsiness-seconds 3 --width 1280 --height 720 --model models/face_landmarker.task
 ```
 
 Pressione `q` ou `ESC` para encerrar.
+
+Na primeira execução, se `models/face_landmarker.task` não existir, o aplicativo tenta baixar automaticamente o modelo oficial do MediaPipe Face Landmarker. Se o ambiente estiver sem rede, baixe o arquivo manualmente e informe o caminho com `--model`.
 
 ## Sensibilidade
 

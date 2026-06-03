@@ -23,6 +23,7 @@ class AppSettings:
     system_log_file: Path = Path("logs/system.log")
     error_log_file: Path = Path("logs/errors.log")
     alert_sound_enabled: bool = False
+    face_landmarker_model_path: Path = Path("models/face_landmarker.task")
 
 
 settings = AppSettings()

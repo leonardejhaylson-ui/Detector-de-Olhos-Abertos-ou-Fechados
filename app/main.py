@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import replace
+from pathlib import Path
 
 import cv2
 
@@ -31,6 +32,11 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--width", type=int, default=settings.frame_width, help="Largura do frame.")
     parser.add_argument("--height", type=int, default=settings.frame_height, help="Altura do frame.")
+    parser.add_argument(
+        "--model",
+        default=str(settings.face_landmarker_model_path),
+        help="Caminho do modelo .task do MediaPipe Face Landmarker.",
+    )
     return parser.parse_args()
 
 
@@ -44,6 +50,7 @@ def build_settings(args: argparse.Namespace) -> AppSettings:
         drowsiness_seconds=args.drowsiness_seconds,
         frame_width=args.width,
         frame_height=args.height,
+        face_landmarker_model_path=Path(args.model),
     )
 
 
@@ -57,6 +64,7 @@ class EyeMonitorApp:
             max_num_faces=app_settings.max_num_faces,
             min_detection_confidence=app_settings.min_detection_confidence,
             min_tracking_confidence=app_settings.min_tracking_confidence,
+            model_asset_path=app_settings.face_landmarker_model_path,
         )
         self.eye_detector = EyeDetector(app_settings.ear_threshold)
         self.blink_counter = BlinkCounter(app_settings.consecutive_closed_frames)
