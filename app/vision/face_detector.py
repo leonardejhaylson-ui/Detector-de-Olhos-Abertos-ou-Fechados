@@ -10,7 +10,7 @@ from urllib.error import URLError
 from urllib.request import urlretrieve
 
 import cv2
-import mediapipe as mp
+from mediapipe import Image, ImageFormat
 import numpy as np
 from mediapipe.tasks import python
 from mediapipe.tasks.python import vision
@@ -65,7 +65,7 @@ class FaceDetector:
         """Return facial landmarks and pixel-space bounding boxes for a frame."""
 
         rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-        mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_frame)
+        mp_image = Image(image_format=ImageFormat.SRGB, data=rgb_frame)
         results = self._face_landmarker.detect_for_video(mp_image, self._next_timestamp_ms())
 
         if not results.face_landmarks:
